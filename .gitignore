@@ -1,0 +1,11 @@
+out
+node_modules
+.vscode-test/
+*.vsix
+.claude
+package-lock.json
+docs/
+
+# User-specific VS Code settings
+.vscode/settings.json
+.vscode/pie-menu*.json

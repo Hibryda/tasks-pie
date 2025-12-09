@@ -1,0 +1,73 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "watch",
+      "problemMatcher": "$tsc-watch",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "never"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "type": "npm",
+      "script": "compile",
+      "label": "npm: compile",
+      "problemMatcher": "$tsc",
+      "group": "build"
+    },
+    {
+      "type": "npm",
+      "script": "lint",
+      "label": "npm: lint",
+      "problemMatcher": "$eslint-stylish",
+      "group": "build"
+    },
+    {
+      "type": "npm",
+      "script": "lint:webview",
+      "label": "npm: lint:webview",
+      "problemMatcher": "$tsc",
+      "group": "build"
+    },
+    {
+      "type": "npm",
+      "script": "lint:css",
+      "label": "npm: lint:css",
+      "problemMatcher": {
+        "owner": "stylelint",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.+?):(\\d+):(\\d+):\\s+(warning|error)\\s+(.+?)\\s+(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5,
+          "code": 6
+        }
+      },
+      "group": "build"
+    },
+    {
+      "type": "npm",
+      "script": "docs",
+      "label": "npm: docs",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "type": "npm",
+      "script": "docs:serve",
+      "label": "npm: docs:serve",
+      "problemMatcher": [],
+      "isBackground": true,
+      "group": "build"
+    }
+  ]
+}

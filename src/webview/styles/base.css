@@ -1,0 +1,34 @@
+/**
+ * Base styles - reset and root variables
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Theme detection - VS Code sets this variable */
+:root {
+    --is-dark-theme: 1;
+    /* Background opacity is set dynamically in the HTML based on settings */
+    --background-opacity: 1;
+}
+
+/* Light theme overrides - VS Code adds vscode-light class to body */
+body.vscode-light {
+    --is-dark-theme: 0;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--vscode-font-family);
+}
+
+/* Background with configurable opacity (uses color-mix for transparency) */
+body {
+    background: color-mix(in srgb, var(--vscode-editor-background, #1e1e1e) calc(var(--background-opacity) * 100%), transparent);
+}

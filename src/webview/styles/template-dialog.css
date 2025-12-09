@@ -1,0 +1,111 @@
+/**
+ * Template selection dialog styles
+ */
+
+#template-dialog {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 360px;
+    max-width: 90vw;
+    background: var(--vscode-editorWidget-background, #252526);
+    border: 1px solid var(--vscode-editorWidget-border, #454545);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    overflow: hidden;
+}
+
+#template-dialog.visible {
+    display: block;
+}
+
+#template-dialog-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--vscode-editorWidget-border, #454545);
+}
+
+#template-dialog-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--vscode-foreground, #cccccc);
+    margin: 0;
+}
+
+#template-dialog-body {
+    padding: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+#template-dialog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.template-dialog-item {
+    padding: 12px 16px;
+    background: var(--vscode-input-background, #3c3c3c);
+    border: 1px solid var(--vscode-input-border, #3c3c3c);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.template-dialog-item:hover {
+    background: var(--vscode-list-hoverBackground, #2a2d2e);
+    border-color: var(--vscode-focusBorder, #007acc);
+}
+
+.template-dialog-item.selected {
+    background: var(--vscode-list-activeSelectionBackground, #094771);
+    border-color: var(--vscode-focusBorder, #007acc);
+}
+
+.template-dialog-item-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--vscode-foreground, #cccccc);
+    margin-bottom: 4px;
+}
+
+.template-dialog-item-desc {
+    font-size: 11px;
+    color: var(--vscode-descriptionForeground, #888);
+}
+
+#template-dialog-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--vscode-editorWidget-border, #454545);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.template-dialog-btn {
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    transition: background 0.1s ease;
+}
+
+.template-dialog-btn-cancel {
+    background: var(--vscode-button-secondaryBackground, #3a3d41);
+    color: var(--vscode-button-secondaryForeground, #cccccc);
+}
+
+.template-dialog-btn-cancel:hover {
+    background: var(--vscode-button-secondaryHoverBackground, #45494e);
+}
+
+#template-dialog-hint {
+    font-size: 11px;
+    color: var(--vscode-descriptionForeground, #888);
+    text-align: center;
+    padding: 8px 16px 12px;
+}

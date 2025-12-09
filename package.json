@@ -1,0 +1,322 @@
+{
+  "name": "tasks-pie-menu",
+  "displayName": "Tasks Pie Menu",
+  "description": "A beautiful radial pie menu for executing tasks and commands in VS Code",
+  "version": "0.0.1",
+  "publisher": "hibryda",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tasksPieMenu.show",
+        "title": "Pie Menu: Show"
+      },
+      {
+        "command": "tasksPieMenu.createConfig",
+        "title": "Pie Menu: Create Configuration File"
+      },
+      {
+        "command": "tasksPieMenu.refresh",
+        "title": "Pie Menu: Refresh"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "tasksPieMenu.show",
+        "key": "ctrl+shift+space",
+        "mac": "cmd+shift+space"
+      }
+    ],
+    "configuration": {
+      "title": "Tasks Pie Menu",
+      "properties": {
+        "tasksPieMenu.size": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0.3,
+          "maximum": 0.9,
+          "order": 1,
+          "markdownDescription": "Size of the pie menu as a fraction of the shorter viewport dimension (0.3-0.9)."
+        },
+        "tasksPieMenu.radiusRatio": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1.5,
+          "maximum": 4,
+          "order": 2,
+          "markdownDescription": "Ratio of outer radius to inner radius (1.5-4). Higher values make slices thinner."
+        },
+        "tasksPieMenu.separatorWidth": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 1,
+          "order": 3,
+          "markdownDescription": "Width of separator lines between sectors in rem units (0-1). Set to 0 to hide separators."
+        },
+        "tasksPieMenu.pointingNoon": {
+          "type": "boolean",
+          "default": false,
+          "order": 4,
+          "markdownDescription": "If true, the first slice is centered at the top (noon position). If false, slices start from the top."
+        },
+        "tasksPieMenu.fontFamily": {
+          "type": "string",
+          "default": "Hack Nerd Font",
+          "order": 5,
+          "markdownDescription": "Font family for icons. **Nerd Fonts are recommended** for extensive icon support."
+        },
+        "tasksPieMenu.fontSize": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null,
+          "minimum": 0.5,
+          "maximum": 10,
+          "order": 6,
+          "markdownDescription": "Font size for icons in rem units (relative to 1vmin). Leave empty for auto-calculation."
+        },
+        "tasksPieMenu.colors.background": {
+          "type": "string",
+          "default": "#2d2d2d",
+          "format": "color",
+          "order": 10,
+          "markdownDescription": "Background color for menu sectors (used for uncategorized items)."
+        },
+        "tasksPieMenu.colors.hover": {
+          "type": "string",
+          "default": "#007acc",
+          "format": "color",
+          "order": 11,
+          "markdownDescription": "Highlight color when hovering/selecting a sector."
+        },
+        "tasksPieMenu.colors.text": {
+          "type": "string",
+          "default": "#cccccc",
+          "format": "color",
+          "order": 12,
+          "markdownDescription": "Color for icons and text."
+        },
+        "tasksPieMenu.colors.border": {
+          "type": "string",
+          "default": "#3c3c3c",
+          "format": "color",
+          "order": 13,
+          "markdownDescription": "Color for separator lines and borders."
+        },
+        "tasksPieMenu.backgroundOpacity": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.5,
+          "maximum": 1,
+          "order": 14,
+          "markdownDescription": "Background opacity (0.5-1.0). Lower values make the background more transparent, but note that VS Code webviews always open in a separate tab."
+        },
+        "tasksPieMenu.shadows.pie": {
+          "type": "boolean",
+          "default": true,
+          "order": 20,
+          "markdownDescription": "Show shadow behind the pie menu."
+        },
+        "tasksPieMenu.shadows.icon": {
+          "type": "string",
+          "default": "none",
+          "enum": [
+            "none",
+            "outer",
+            "inner"
+          ],
+          "enumDescriptions": [
+            "No shadow on icons",
+            "Drop shadow (raised/embossed effect)",
+            "Inset shadow (sunken effect)"
+          ],
+          "order": 21,
+          "markdownDescription": "Shadow effect for icons."
+        },
+        "tasksPieMenu.categoryLabels.show": {
+          "type": "boolean",
+          "default": true,
+          "order": 30,
+          "markdownDescription": "Show category names as labels outside the pie menu."
+        },
+        "tasksPieMenu.categoryLabels.fontFamily": {
+          "type": "string",
+          "default": "",
+          "order": 31,
+          "markdownDescription": "Font family for category labels. Leave empty to use icon font."
+        },
+        "tasksPieMenu.categoryLabels.fontSize": {
+          "type": "number",
+          "default": 2.2,
+          "minimum": 0.5,
+          "maximum": 5,
+          "order": 32,
+          "markdownDescription": "Font size for category labels in rem units."
+        },
+        "tasksPieMenu.colors.categoryBlend": {
+          "type": "number",
+          "default": 0.6,
+          "minimum": 0,
+          "maximum": 1,
+          "order": 33,
+          "markdownDescription": "How much category colors blend with background (0=full color, 1=no blend)."
+        },
+        "tasksPieMenu.sliceExtension": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "maximum": 0.2,
+          "order": 40,
+          "markdownDescription": "How much slices extend outward when hovered/selected (0-0.2 as a fraction of radius)."
+        },
+        "tasksPieMenu.transitions.hover": {
+          "type": "number",
+          "default": 150,
+          "minimum": 0,
+          "maximum": 500,
+          "order": 41,
+          "markdownDescription": "Duration of hover highlight transitions in milliseconds."
+        },
+        "tasksPieMenu.transitions.sliceExtension": {
+          "type": "number",
+          "default": 150,
+          "minimum": 0,
+          "maximum": 500,
+          "order": 42,
+          "markdownDescription": "Duration of slice extension animation in milliseconds."
+        },
+        "tasksPieMenu.keyLabels.show": {
+          "type": "boolean",
+          "default": false,
+          "order": 50,
+          "markdownDescription": "Show keyboard shortcut labels on each slice."
+        },
+        "tasksPieMenu.keyLabels.fontSize": {
+          "type": "number",
+          "default": 1.5,
+          "minimum": 0.5,
+          "maximum": 4,
+          "order": 51,
+          "markdownDescription": "Font size for key labels in rem units."
+        },
+        "tasksPieMenu.sliceKeys": {
+          "type": "object",
+          "default": {
+            "slice1": "1",
+            "slice2": "2",
+            "slice3": "3",
+            "slice4": "4",
+            "slice5": "5",
+            "slice6": "6",
+            "slice7": "7",
+            "slice8": "8",
+            "slice9": "9",
+            "slice10": "0"
+          },
+          "properties": {
+            "slice1": {
+              "type": "string",
+              "description": "Key for slice 1"
+            },
+            "slice2": {
+              "type": "string",
+              "description": "Key for slice 2"
+            },
+            "slice3": {
+              "type": "string",
+              "description": "Key for slice 3"
+            },
+            "slice4": {
+              "type": "string",
+              "description": "Key for slice 4"
+            },
+            "slice5": {
+              "type": "string",
+              "description": "Key for slice 5"
+            },
+            "slice6": {
+              "type": "string",
+              "description": "Key for slice 6"
+            },
+            "slice7": {
+              "type": "string",
+              "description": "Key for slice 7"
+            },
+            "slice8": {
+              "type": "string",
+              "description": "Key for slice 8"
+            },
+            "slice9": {
+              "type": "string",
+              "description": "Key for slice 9"
+            },
+            "slice10": {
+              "type": "string",
+              "description": "Key for slice 10"
+            }
+          },
+          "order": 52,
+          "markdownDescription": "Keyboard shortcuts for each slice position. These are the keys pressed to select/execute slices."
+        },
+        "tasksPieMenu.previewModifier": {
+          "type": "string",
+          "default": "alt",
+          "enum": [
+            "alt",
+            "ctrl",
+            "shift",
+            "meta"
+          ],
+          "enumDescriptions": [
+            "Alt key (Option on Mac)",
+            "Ctrl key (Control on Mac)",
+            "Shift key",
+            "Meta key (Cmd on Mac, Win on Windows)"
+          ],
+          "order": 53,
+          "markdownDescription": "Modifier key for preview mode. Hold this key + number to preview without executing."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "npm run compile:webview && tsc -p ./",
+    "compile:webview": "node src/build-webview.js",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts",
+    "lint:webview": "tsc -p src/webview/scripts/tsconfig.json --noEmit",
+    "lint:css": "stylelint \"src/webview/styles/**/*.css\"",
+    "test": "node ./out/test/runTest.js",
+    "docs": "typedoc",
+    "docs:serve": "typedoc && npx serve docs"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.1",
+    "eslint": "^8.54.0",
+    "glob": "^13.0.0",
+    "mocha": "^11.7.5",
+    "stylelint": "^16.26.1",
+    "stylelint-config-standard": "^39.0.1",
+    "typedoc": "^0.28.15",
+    "typescript": "^5.3.0"
+  }
+}

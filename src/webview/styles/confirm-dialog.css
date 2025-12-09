@@ -1,0 +1,102 @@
+/**
+ * Confirmation dialog styles
+ */
+
+#confirm-dialog {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 300px;
+    max-width: 400px;
+    background: var(--vscode-editorWidget-background, #252526);
+    border: 1px solid var(--vscode-editorWidget-border, #454545);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    overflow: hidden;
+}
+
+#confirm-dialog.visible {
+    display: block;
+}
+
+#confirm-dialog-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--vscode-editorWidget-border, #454545);
+}
+
+#confirm-dialog-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--vscode-foreground, #cccccc);
+    margin: 0;
+}
+
+#confirm-dialog-body {
+    padding: 16px;
+}
+
+#confirm-dialog-message {
+    font-size: 13px;
+    color: var(--vscode-foreground, #cccccc);
+    line-height: 1.5;
+}
+
+#confirm-dialog-item-name {
+    font-weight: 600;
+    color: var(--vscode-errorForeground, #f48771);
+}
+
+#confirm-dialog-warning {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: var(--vscode-inputValidation-warningBackground, #352a05);
+    border: 1px solid var(--vscode-inputValidation-warningBorder, #b89500);
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--vscode-inputValidation-warningForeground, #cca700);
+}
+
+#confirm-dialog-footer {
+    padding: 12px 16px;
+    border-top: 1px solid var(--vscode-editorWidget-border, #454545);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.confirm-dialog-btn {
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    border: none;
+    transition: background 0.1s ease;
+}
+
+.confirm-dialog-btn-cancel {
+    background: var(--vscode-button-secondaryBackground, #3a3d41);
+    color: var(--vscode-button-secondaryForeground, #cccccc);
+}
+
+.confirm-dialog-btn-cancel:hover {
+    background: var(--vscode-button-secondaryHoverBackground, #45494e);
+}
+
+.confirm-dialog-btn-confirm {
+    background: var(--vscode-errorForeground, #f48771);
+    color: #ffffff;
+}
+
+.confirm-dialog-btn-confirm:hover {
+    background: #ff6b55;
+}
+
+#confirm-dialog-hint {
+    font-size: 11px;
+    color: var(--vscode-descriptionForeground, #888);
+    margin-top: 8px;
+    text-align: center;
+}

@@ -1,0 +1,46 @@
+/**
+ * Container and pie menu styles
+ */
+
+#container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    outline: none;
+    /* Default for dark theme (most common) - CSS variables provide fallback */
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+/* Dark theme container (explicit) */
+body.vscode-dark #container,
+body.vscode-high-contrast #container {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Light theme container */
+body.vscode-light #container,
+body.vscode-high-contrast-light #container {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+#pie-menu {
+    position: relative;
+}
+
+#canvas {
+    display: block;
+}
+
+.category-label {
+    position: absolute;
+    color: var(--vscode-foreground, #cccccc);
+    pointer-events: none;
+    white-space: nowrap;
+    opacity: 0.9;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}

@@ -1,0 +1,12 @@
+/**
+ * Main CSS entry point - imports all style modules
+ */
+
+@import './base.css';
+@import './container.css';
+@import './tooltip.css';
+@import './icon-picker.css';
+@import './confirm-dialog.css';
+@import './edit-dialog.css';
+@import './context-menu.css';
+@import './template-dialog.css';
