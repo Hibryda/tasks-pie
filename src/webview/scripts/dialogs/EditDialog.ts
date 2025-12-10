@@ -86,9 +86,8 @@ export class EditDialog extends Dialog {
         this.containerField.style.display = 'none'; // Can't change container status in edit mode
         this.hideTaskSelect();
         this.clearErrors();
-        this.updateSaveButtonState();
 
-        this.open();
+        this.open(); // updateSaveButtonState() is called in onOpen()
     }
 
     openForAdd(): void {
@@ -110,15 +109,21 @@ export class EditDialog extends Dialog {
         this.containerField.style.display = 'block';
         this.hideTaskSelect();
         this.clearErrors();
-        this.updateSaveButtonState();
 
-        this.open();
+        this.open(); // updateSaveButtonState() is called in onOpen()
     }
 
     protected onOpen(): void {
         // Set icon input font family to match icon display
         const s = getState();
         this.iconInput.style.fontFamily = `"${s.settings.fontFamily}", "Symbols Nerd Font", sans-serif`;
+
+        // Update save button state after dialog is visible.
+        // This must be called here (not in openForEdit/openForAdd) because the button
+        // state calculation depends on field visibility (e.g., commandField.style.display),
+        // which may not be reliably readable before the dialog is rendered.
+        this.updateSaveButtonState();
+
         setTimeout(() => this.nameInput.focus(), 50);
     }
 
@@ -458,12 +463,16 @@ export class EditDialog extends Dialog {
             }
         });
 
-        // Task select change
+        // Task select change - when user picks a task, populate command field
+        // and update validation state since programmatic value changes don't trigger 'input' events
         this.taskSelect.addEventListener('change', () => {
             const value = this.taskSelect.value;
             if (value) {
                 this.commandInput.value = value;
+                this.commandInput.classList.remove('invalid');
+                this.commandError.classList.remove('visible');
                 this.hideTaskSelect();
+                this.updateSaveButtonState();
             }
         });
     }
